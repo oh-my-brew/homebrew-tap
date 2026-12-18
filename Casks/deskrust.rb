@@ -1,6 +1,6 @@
 cask "deskrust" do
-  version "1.5.3.1"
-  sha256 "d08bba2aa74a02555adb47f98469986d23b09d3f1db82ff5acf18aa7c0ac5451"
+  version "1.5.5.2"
+  sha256 "4a9ace89593e49e1084ce6a89b5bd7a3e25fd158204e728f2350214d0fdefef2"
 
   url "https://github.com/oh-my-brew/rustdeskx/releases/download/v#{version}/DeskRust-#{version}-arm64.zip"
   name "DeskRust"

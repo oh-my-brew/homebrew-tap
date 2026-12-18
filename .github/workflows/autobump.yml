@@ -50,7 +50,7 @@ jobs:
             omcli
           casks: >
             minitools
-            rustdeskx
+            deskrust
           fork: false
 
       - name: Verify latest stable versions are represented

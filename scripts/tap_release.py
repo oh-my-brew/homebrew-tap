@@ -20,7 +20,7 @@ SPARKLE_KEY = "SI7Q1gbm7r8+v3VnFtR3kELRiKtZ7OMQIFKfaqpwvhA="
 PRODUCTS = {
     "omcli": ("omcli", "Formula/omcli.rb"),
     "minitools": ("miniTools", "Casks/minitools.rb"),
-    "rustdeskx": ("rustdeskx", "Casks/rustdeskx.rb"),
+    "deskrust": ("rustdeskx", "Casks/deskrust.rb"),
 }
 HEX = r"[0-9a-f]{64}"
 BOTTLE = r'^  bottle do\n(?:    .*\n)+?  end\n'
@@ -90,10 +90,10 @@ def validate_change(package, before, after):
     require(normalize(before, package) == normalize(after, package), "Changes outside version, URL, SHA or bottle")
     old, new = version(before, package), version(after, package)
     require(tuple(map(int, new.split('.'))) > tuple(map(int, old.split('.'))), "Version must increase")
-    if package != "rustdeskx":
+    if package != "deskrust":
         require(re.fullmatch(r'\d{4}\.\d{2}\.\d{2}\.[1-9]\d*', new), "Invalid calendar version")
     else:
-        require(re.fullmatch(r'\d+\.\d+\.\d+\.[1-9]\d*', new), "Invalid RustDeskX version")
+        require(re.fullmatch(r'\d+\.\d+\.\d+\.[1-9]\d*', new), "Invalid DeskRust version")
     return new
 
 
@@ -181,7 +181,7 @@ def verify_app(package, ver, release, archive, directory):
     safe_zip(archive)
     unpacked = directory / "unpacked"
     run("ditto", "-x", "-k", str(archive), str(unpacked))
-    name = "miniTools" if package == "minitools" else "RustDeskX"
+    name = "miniTools" if package == "minitools" else "DeskRust"
     app = unpacked / f"{name}.app"
     plist = plistlib.loads((app / "Contents/Info.plist").read_bytes())
     require(plist["CFBundleIdentifier"] == f"com.omzcj.{package}", "Wrong bundle ID")
@@ -192,10 +192,10 @@ def verify_app(package, ver, release, archive, directory):
     require(f"TeamIdentifier={TEAM}" in identity and "Authority=Developer ID Application:" in identity, "Wrong Developer ID identity")
     run("xcrun", "stapler", "validate", str(app))
     run("spctl", "--assess", "--type", "execute", str(app))
-    executable = "MiniTools" if package == "minitools" else "RustDeskX"
+    executable = "MiniTools" if package == "minitools" else "DeskRust"
     require(run("lipo", "-archs", str(app / 'Contents/MacOS' / executable)) == "arm64", "Wrong architecture")
-    if package == "rustdeskx":
-        require(plist["CFBundleVersion"].endswith("." + ver.split(".")[-1]), "Wrong RustDeskX revision")
+    if package == "deskrust":
+        require(plist["CFBundleVersion"].endswith("." + ver.split(".")[-1]), "Wrong DeskRust revision")
     if package == "minitools":
         helper = app / "Contents/MacOS/MiniToolsPowerHelper"
         run("codesign", "--verify", "--strict", str(helper))
@@ -217,7 +217,7 @@ def verify_release(package, ver, text):
     release = latest(package)
     require(release['tag_name'] == f"v{ver}", "PR has been superseded by a newer stable Release")
     sha = one(rf'^  sha256 "({HEX})"$', text)[1]
-    name = f"omcli-{ver}.tar.gz" if package == "omcli" else (f"miniTools-{ver}.zip" if package == "minitools" else f"RustDeskX-{ver}-arm64.zip")
+    name = f"omcli-{ver}.tar.gz" if package == "omcli" else (f"miniTools-{ver}.zip" if package == "minitools" else f"DeskRust-{ver}-arm64.zip")
     asset(release, name, sha)
     if package == "omcli":
         bottle_ready(text, release, ver)
@@ -414,7 +414,7 @@ def reconcile(report=False):
         release = latest(package)
         target = release['tag_name'].removeprefix('v')
         current = version(content(path, 'main'), package)
-        name = f'omcli-{target}.tar.gz' if package == 'omcli' else (f'miniTools-{target}.zip' if package == 'minitools' else f'RustDeskX-{target}-arm64.zip')
+        name = f'omcli-{target}.tar.gz' if package == 'omcli' else (f'miniTools-{target}.zip' if package == 'minitools' else f'DeskRust-{target}-arm64.zip')
         asset(release, name)
         relevant = [p for p in pulls if p['head']['ref'].startswith(f'bump-{package}-')]
         print(f"{package}: tap={current}, stable={target}, PRs={[p['number'] for p in relevant]}")

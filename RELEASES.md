@@ -8,7 +8,7 @@
 
 ## 定时发现与 PR
 
-1. omcli、miniTools、RustDeskX 的受信任纯版本 PR 自动合并；scaletail 与其他改动仍人工审核。
+1. omcli、miniTools、DeskRust 的受信任纯版本 PR 自动合并；scaletail 与其他改动仍人工审核。
 2. 已有相同包和版本的 PR 时复用；受信任纯版本旧 PR 被较新的稳定 Release 取代时关闭并保留来源链接，再由 Homebrew 工具创建新 PR。未知作者、来源或混合改动使自动取代停止，不强推旧分支。
 3. 每个 PR 只包含该包的版本、URL、SHA 和受信任 Bottle 写回；夹带无关修改时不合并。
 4. 所有判断以最新 PR head 的必需检查为准。

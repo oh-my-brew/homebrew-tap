@@ -14,7 +14,7 @@
 
 ## 现有产品更新
 
-- 处理 omcli、miniTools 或 RustDeskX 的 Tap 更新时，必须读取与本文件相同 commit 的 `RELEASES.md`。
+- 处理 omcli、miniTools 或 DeskRust 的 Tap 更新时，必须读取与本文件相同 commit 的 `RELEASES.md`。
 - 固定一次维护使用的规则 commit，同时实时核对 workflow、PR、检查和 Release；文档不替代当前 GitHub 状态。
 - Autobump 创建 PR 不等于可以合并。只接受最新 PR head 的必需检查；omcli Bottle 写回后必须等待新一轮最终检查。
 - 正常发行不得通过手工改版本/SHA、直接上传未验证资产或跳过失败检查来绕过 Actions。

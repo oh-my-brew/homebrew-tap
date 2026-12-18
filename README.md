@@ -61,7 +61,7 @@ omcli codex recover
 | 名称 | 用途 | 备注 |
 | --- | --- | --- |
 | `minitools` | 编码转换、Safari 窗口切换和窗口管理 | macOS 26+、Developer ID 签名并公证 |
-| `rustdeskx` | RustDesk 的 Apple Silicon 重品牌发行包 | macOS 12+、Developer ID 签名并公证 |
+| `deskrust` | RustDesk 的 Apple Silicon 重品牌发行包 | macOS 12+、Developer ID 签名并公证 |
 
 ## 维护与验证
 
@@ -76,7 +76,7 @@ brew test <formula>
 Tap只消费产品的稳定Release，不编排产品Beta或正式提升。产品流程分别见
 [omcli发行说明](https://github.com/oh-my-brew/omcli/blob/main/RELEASING.md)、
 [miniTools发行说明](https://github.com/oh-my-brew/miniTools/blob/master/DISTRIBUTION.md)与
-[RustDeskX发行说明](https://github.com/oh-my-brew/rustdeskx/blob/main/DISTRIBUTION.md)。
+[DeskRust发行说明](https://github.com/oh-my-brew/rustdeskx/blob/main/DISTRIBUTION.md)。
 
 `omcli` 使用 `YYYY.MM.DD.N` 版本号，其中 `N` 是从 `1` 开始的当日发布序号。它的 Homebrew
 测试只检查顶层版本、帮助和安装文件，不运行上述会影响电脑的功能命令。

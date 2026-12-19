@@ -2,8 +2,8 @@ class Scaletail < Formula
   desc "Tailscale CLI and daemon installed with scaletail command names"
   homepage "https://tailscale.com"
   url "https://github.com/tailscale/tailscale.git",
-      tag:      "v1.104.7",
-      revision: "cbc74fe48ef1b1649f69a4d9a602319427e25102"
+      tag:      "v1.106.6",
+      revision: "bd219a1824803eebe7d61aa7454d94c684f2d22d"
   license "BSD-3-Clause"
 
   livecheck do
@@ -13,8 +13,8 @@ class Scaletail < Formula
   end
 
   bottle do
-    root_url "https://github.com/oh-my-brew/homebrew-tap/releases/download/scaletail-v1.104.7"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "409df3c0718ad81debee1646b8714d01188c6b4e3599d213440d6a2df4725746"
+    root_url "https://github.com/oh-my-brew/homebrew-tap/releases/download/scaletail-v1.106.6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b18504f7b4639fda503241516227c5c38f006fd243bf85e67603469728866d4e"
   end
 
   depends_on "go" => :build

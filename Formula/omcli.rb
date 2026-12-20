@@ -1,8 +1,8 @@
 class Omcli < Formula
   desc "Unified macOS CLI for screen lock, snapshots, Sidecar, and device tools"
   homepage "https://github.com/oh-my-brew/omcli"
-  url "https://github.com/oh-my-brew/omcli/releases/download/v2026.10.25.3/omcli-2026.10.25.3.tar.gz"
-  sha256 "6acd4ab574a592f1e6c726bc8fbdb1beefc36103ed2dd5f34ad51e63f5adf63b"
+  url "https://github.com/oh-my-brew/omcli/releases/download/v2026.12.20.3/omcli-2026.12.20.3.tar.gz"
+  sha256 "9795a6bbae445077191594bb6fbb4f322466c7865163e46b95b34823406eb4a5"
   license all_of: ["MIT", "Apache-2.0"]
 
   livecheck do

@@ -11,8 +11,8 @@ class Omcli < Formula
   end
 
   bottle do
-    root_url "https://github.com/oh-my-brew/omcli/releases/download/v2026.10.25.3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe: "3b7eb61b8fab98aaa661506105eec73d5ff0eaa9a8e17c5608b47871cd397e58"
+    root_url "https://github.com/oh-my-brew/omcli/releases/download/v2026.12.20.3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe: "f859a0d8ca70f61b69a6813afcc40fc1349bb09b21d3bab8c54787b6a96f4124"
   end
 
   depends_on arch: :arm64

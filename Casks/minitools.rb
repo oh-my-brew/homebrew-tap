@@ -1,6 +1,6 @@
 cask "minitools" do
-  version "2026.11.16.1"
-  sha256 "62d064421a27a3df8aa12c775ea298e4a001050d70d69cb7027aaab422792834"
+  version "2026.12.20.2"
+  sha256 "9976c64bdb5f311b94d31f00fa975b1f810402327c2870674fe5ab5a7b1aca22"
 
   url "https://github.com/oh-my-brew/miniTools/releases/download/v#{version}/miniTools-#{version}.zip"
   name "miniTools"
